@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar Tab Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 min-h-screen text-white">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold mb-2 bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
+                🍺 Bar Tab Tracker
+            </h1>
+            <p class="text-gray-300">Track your drinks, time, and BAC</p>
+        </header>
+
+        <!-- User Management Section -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-6 mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-semibold text-yellow-400">👥 User Management</h2>
+                <button id="addUserBtn" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-lg font-medium transition-colors">
+                    + Add User
+                </button>
+            </div>
+            
+            <!-- User Selection -->
+            <div class="mb-4">
+                <label class="block text-sm font-medium mb-2">Active User</label>
+                <select id="userSelector" class="w-full px-3 py-2 rounded bg-white/20 border border-white/30 text-white">
+                    <option value="">Select a user...</option>
+                </select>
+            </div>
+
+            <!-- User Profile Form -->
+            <div id="userProfileForm" class="hidden">
+                <h3 class="text-lg font-semibold mb-3 text-blue-400">👤 User Profile</h3>
+                <form id="userForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Name</label>
+                        <input type="text" id="userName" class="w-full px-3 py-2 rounded bg-white/20 border border-white/30 text-white placeholder-gray-300" placeholder="User name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Weight (lbs)</label>
+                        <input type="number" id="userWeight" class="w-full px-3 py-2 rounded bg-white/20 border border-white/30 text-white placeholder-gray-300" placeholder="150">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Height (inches)</label>
+                        <input type="number" id="userHeight" class="w-full px-3 py-2 rounded bg-white/20 border border-white/30 text-white placeholder-gray-300" placeholder="70">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Sex</label>
+                        <select id="userSex" class="w-full px-3 py-2 rounded bg-white/20 border border-white/30 text-white">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2 lg:col-span-4 flex gap-2">
+                        <button type="submit" class="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 px-6 py-2 rounded-lg font-medium transition-all duration-200">
+                            Save Profile
+                        </button>
+                        <button type="button" id="deleteUserBtn" class="bg-red-600 hover:bg-red-700 px-6 py-2 rounded-lg font-medium transition-all duration-200">
+                            Delete User
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Individual User Windows Section -->
+        <div id="userWindowsSection" class="mb-6">
+            <!-- Individual user windows will be populated here -->
+        </div>
+
+        <!-- Combined Tab Summary -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-6 mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-semibold text-yellow-400">💰 Combined Tab Summary</h2>
+                <div class="text-right">
+                    <div class="text-3xl font-bold text-green-400" id="totalTab">$0.00</div>
+                    <div class="text-sm text-gray-300">Total Spent (All Users)</div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Combined Drinks List -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-lg p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-semibold text-purple-400">📋 Combined Drinks History</h2>
+                <button id="viewDrinksHistoryBtn" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded-lg font-medium transition-colors">
+                    View Full History
+                </button>
+            </div>
+            <div id="drinksList" class="space-y-2">
+                <!-- All users' drinks will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
